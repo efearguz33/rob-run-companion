@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rob_core",
+    "crates/rob_radar",
+    "crates/rob_items",
+    "crates/rob_loot",
+    "crates/rob_aim",
+    "crates/rob_roulette",
+    "crates/rob_app",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+authors = ["ROB RUN Companion Contributors"]
+
+[workspace.dependencies]
+egui = "0.29"
+eframe = { version = "0.29", default-features = false, features = ["wgpu", "default_fonts"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+thiserror = "2.0"
+rand = "0.8"
+
+rob_core = { path = "crates/rob_core" }
+rob_radar = { path = "crates/rob_radar" }
+rob_items = { path = "crates/rob_items" }
+rob_loot = { path = "crates/rob_loot" }
+rob_aim = { path = "crates/rob_aim" }
+rob_roulette = { path = "crates/rob_roulette" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

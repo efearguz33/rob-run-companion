@@ -1,0 +1,118 @@
+# ROB RUN Companion - Example Configuration
+
+[general]
+active_preset = "default"
+animations_enabled = true
+animation_speed = 1.0
+ui_scale = 1.0
+menu_visible = true
+menu_pos = [40.0, 56.0]
+menu_size = [720.0, 560.0]
+keep_running_in_background = true
+
+[general.accent_color]
+r = 56
+g = 189
+b = 248
+a = 255
+
+[general.menu_bg_color]
+r = 17
+g = 24
+b = 39
+a = 255
+
+[modules]
+player_radar = true
+player_info = true
+item_info = true
+equipment_viewer = true
+loot_database = true
+loot_stats = true
+aim_training = true
+fov_visualization = true
+roulette_stats = true
+
+[hotkeys]
+toggle_menu = "Home"
+toggle_radar = "F1"
+toggle_player_info = "F6"
+toggle_items = "F2"
+toggle_loot = "F3"
+toggle_aim = "F4"
+toggle_roulette = "F5"
+reset_radar_zoom = "R"
+cycle_preset = "F9"
+
+[radar]
+size = 280.0
+position = [24.0, 64.0]
+max_range = 150.0
+show_names = true
+show_distances = true
+show_grid = true
+rotate_with_player = true
+use_simulated_feed = true
+# telemetry_path = "exports/telemetry.json"
+
+[radar.player_color]
+r = 56
+g = 189
+b = 248
+a = 255
+
+[radar.ally_color]
+r = 74
+g = 222
+b = 128
+a = 255
+
+[radar.neutral_color]
+r = 251
+g = 191
+b = 36
+a = 255
+
+[radar.target_color]
+r = 248
+g = 113
+b = 113
+a = 255
+
+[radar.background_color]
+r = 14
+g = 18
+b = 26
+a = 235
+
+[radar.grid_color]
+r = 64
+g = 78
+b = 102
+a = 140
+
+[aim]
+fov_radius = 110.0
+show_fov = true
+target_radius = 14.0
+tracking_smoothness = 0.18
+target_speed = 180.0
+max_targets = 4
+
+[aim.fov_color]
+r = 56
+g = 189
+b = 248
+a = 180
+
+[aim.target_color]
+r = 248
+g = 113
+b = 113
+a = 255
+
+[data]
+# Optional paths to custom JSON exports:
+# items_path = "data/items.json"
+# loot_path = "data/loot.json"
+# roulette_history_path = "data/roulette_history.json"
