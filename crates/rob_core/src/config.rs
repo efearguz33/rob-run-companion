@@ -33,7 +33,7 @@ impl AppConfig {
     /// Load configuration from a TOML file.
     pub fn load_from_file(path: &Path) -> Result<Self> {
         let raw = fs::read_to_string(path).map_err(|e| RobError::io(path, e))?;
-        let mut cfg: Self = toml::from_str(&raw)?;
+        let cfg: Self = toml::from_str(&raw)?;
         cfg.validate()?;
         Ok(cfg)
     }
@@ -57,7 +57,7 @@ impl AppConfig {
     }
 
     /// Validate numeric bounds and required invariants.
-    pub fn validate(&mut self) -> Result<()> {
+    pub fn validate(&self) -> Result<()> {
         if !(0.5..=2.0).contains(&self.general.ui_scale) {
             return Err(RobError::Validation(
                 "general.ui_scale must be between 0.5 and 2.0".into(),
@@ -372,7 +372,7 @@ mod tests {
 
     #[test]
     fn default_config_is_valid_and_roundtrips() {
-        let mut cfg = AppConfig::default();
+        let cfg = AppConfig::default();
         assert!(cfg.validate().is_ok());
 
         let serialized = toml::to_string_pretty(&cfg).expect("serialize default");
